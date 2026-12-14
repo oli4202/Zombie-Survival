@@ -239,7 +239,8 @@ svg { display: block; width: 100%; height: 130px; }
 
 .menu-footer button {
   min-width: 0;
-  padding: 8px 14px;
+  padding: 8px 11px;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 700;
@@ -891,29 +892,29 @@ body.theme-light {
   --cyan: #0369a1;
   --gold: #b45309;
   background:
-    radial-gradient(circle at 20% 20%, rgba(34, 197, 94, 0.14), transparent 42%),
-    radial-gradient(circle at 80% 80%, rgba(244, 63, 94, 0.12), transparent 45%),
-    linear-gradient(145deg, #e2e8f0 0%, #f8fafc 55%, #e2e8f0 100%);
+    radial-gradient(circle at 18% 20%, rgba(34, 197, 94, 0.14), transparent 44%),
+    radial-gradient(circle at 82% 82%, rgba(217, 119, 6, 0.16), transparent 46%),
+    linear-gradient(145deg, #e5dac5 0%, #efe7d8 52%, #ddd0b8 100%);
   color: var(--text-main);
 }
 
 .stage.theme-light {
-  border-color: rgba(15, 23, 42, 0.2);
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+  border-color: rgba(120, 98, 66, 0.28);
+  box-shadow: 0 22px 54px rgba(68, 52, 30, 0.24);
 }
 
 .theme-light .overlay.menu-overlay {
   background:
-    radial-gradient(circle at 18% 24%, rgba(34, 197, 94, 0.12), transparent 44%),
-    radial-gradient(circle at 82% 72%, rgba(244, 63, 94, 0.12), transparent 46%),
-    linear-gradient(135deg, rgba(248, 250, 252, 0.9) 0%, rgba(241, 245, 249, 0.86) 100%);
+    radial-gradient(circle at 16% 22%, rgba(34, 197, 94, 0.14), transparent 44%),
+    radial-gradient(circle at 84% 76%, rgba(244, 63, 94, 0.12), transparent 46%),
+    linear-gradient(135deg, rgba(241, 233, 217, 0.92) 0%, rgba(226, 214, 192, 0.9) 100%);
 }
 
 .theme-light .overlay.light-ui {
   background:
     radial-gradient(circle at 12% 16%, rgba(14, 165, 233, 0.08), transparent 40%),
-    radial-gradient(circle at 88% 84%, rgba(244, 63, 94, 0.08), transparent 42%),
-    linear-gradient(180deg, rgba(248, 250, 252, 0.94) 0%, rgba(241, 245, 249, 0.96) 100%);
+    radial-gradient(circle at 88% 84%, rgba(217, 119, 6, 0.1), transparent 44%),
+    linear-gradient(180deg, rgba(242, 235, 221, 0.94) 0%, rgba(229, 218, 198, 0.96) 100%);
 }
 
 .theme-light .menu-title .z { color: #15803d; text-shadow: 0 2px 0 rgba(255, 255, 255, 0.8); }
@@ -987,7 +988,7 @@ body.theme-light {
 .theme-light .challenge-txt { color: #334155; }
 .theme-light .challenge-bar,
 .theme-light .prog-track { background: #e2e8f0; border-color: rgba(15, 23, 42, 0.16); }
-.theme-light .menu-sprites { background: radial-gradient(ellipse at bottom, rgba(34, 197, 94, 0.14), rgba(226, 232, 240, 0.65)); }
+.theme-light .menu-sprites { background: radial-gradient(ellipse at bottom, rgba(34, 197, 94, 0.16), rgba(255, 255, 255, 0.65)); border-color: rgba(120, 98, 66, 0.22); }
 
 .theme-light .formula-box {
   background: #f1f5f9;
