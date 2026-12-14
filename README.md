@@ -51,3 +51,11 @@ npm install
 npm run dev
 ```
 Open `http://localhost:5173` in your browser to play.
+
+---
+
+## Contributors
+
+- [@oli4202](https://github.com/oli4202)
+- [@monisha0665](https://github.com/monisha0665)
+
