@@ -15,8 +15,14 @@ export default function Game() {
   const [mode, setMode] = useState('human');
   const [learnSpeed, setLearnSpeed] = useState('MEDIUM');
   const [saved, setSaved] = useState('');
-  const [settings, setSettings] = useState({ difficulty: 'Normal', learn: true, blood: true });
+  const [settings, setSettings] = useState({ difficulty: 'Normal', learn: true, blood: true, theme: 'dark' });
   const inRun = ['play', 'pause', 'over', 'wave', 'win'].includes(screen) || ['pause', 'over'].includes(back);
+  const toggleTheme = () => setSettings((prev) => ({ ...prev, theme: prev.theme === 'dark' ? 'light' : 'dark' }));
+
+  useEffect(() => {
+    document.body.classList.toggle('theme-light', settings.theme === 'light');
+    return () => document.body.classList.remove('theme-light');
+  }, [settings.theme]);
 
   const start = () => { setStats(null); setSaved(''); setBack('menu'); setRun((n) => n + 1); setScreen('play'); };
   const open = (to) => { setBack(screen); setScreen(to); };
@@ -54,7 +60,7 @@ export default function Game() {
   const overlayCls = screen === 'menu' ? 'overlay menu-overlay' : isLight ? 'overlay light-ui' : 'overlay';
 
   return (
-    <div className="stage">
+    <div className={`stage${settings.theme === 'light' ? ' theme-light' : ''}`}>
       {inRun && <div ref={box} />}
       {screen === 'play' && s && <HUD s={s} onWeapon={(w) => { const sc = game.current?.scene.getScene('game'); if (sc) sc.weapon = w; }} />}
       {screen !== 'play' && (
@@ -72,6 +78,7 @@ export default function Game() {
                 <div className="menu-footer">
                   <button onClick={() => open('settings')}>SETTINGS</button>
                   <button onClick={() => open('how')}>HOW TO PLAY</button>
+                  <button onClick={toggleTheme}>{settings.theme === 'dark' ? '☀ LIGHT' : '☾ DARK'}</button>
                   <span className="ver">v1.0</span>
                 </div>
               </div>
@@ -108,16 +115,16 @@ export default function Game() {
               <div className="ui-body">
                 <div className="mode-grid">
                   {[
-                    ['human', 'HUMAN vs AI', '#38bdf8', 'You play. The zombies learn your style and adapt every wave.', 'PLAYER', 'teal', '/assets/survivor.png'],
-                    ['machine', 'MACHINE vs AI', '#4ade80', 'Watch a trained agent survive the adapting horde.', 'SPECTATE', 'green', '/assets/zombie_green.png'],
-                    ['train', 'TRAINING ARENA', '#fb7185', 'Run thousands of fast episodes to fill the Q-table.', 'TRAIN', 'red', '/assets/zombie_green.png'],
+                    ['human', 'HUMAN vs AI', 'var(--cyan)', 'You play. The zombies learn your style and adapt every wave.', 'PLAYER', 'teal', '/assets/survivor.png'],
+                    ['machine', 'MACHINE vs AI', 'var(--green)', 'Watch a trained agent survive the adapting horde.', 'SPECTATE', 'green', '/assets/zombie_green.png'],
+                    ['train', 'TRAINING ARENA', 'var(--red)', 'Run thousands of fast episodes to fill the Q-table.', 'TRAIN', 'red', '/assets/zombie_green.png'],
                   ].map(([id, title, col, desc, tag, tagCls, img]) => (
                     <div key={id} className={`mode-card${mode === id ? ' active' : ''}`} onClick={() => setMode(id)}>
                       <div className="mode-avatar">
                         <div className="sprite-icon" style={{ backgroundImage: `url('${img}')`, backgroundSize: '200% auto', backgroundPosition: 'left center' }} />
                       </div>
                       <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 16, letterSpacing: 0.6, color: col }}>{title}</div>
-                      <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.45 }}>{desc}</div>
+                      <div style={{ fontSize: 13, color: 'var(--text-sub)', lineHeight: 1.45 }}>{desc}</div>
                       <span className={`ui-btn ${tagCls}`} style={{ padding: '5px 14px', fontSize: 11, boxShadow: 'none', border: 'none' }}>{tag}</span>
                     </div>
                   ))}
@@ -142,35 +149,36 @@ export default function Game() {
                 <h2>PAUSED</h2>
                 <div className="menu-stack">
                   <button className="play-btn" onClick={resume}>RESUME</button>
+                  <button onClick={toggleTheme}>THEME: {settings.theme === 'dark' ? 'DARK' : 'LIGHT'}</button>
                   <button onClick={() => open('settings')}>SETTINGS</button>
                   <button onClick={start}>RESTART</button>
                   <button onClick={menu}>QUIT TO MENU</button>
                 </div>
               </div>
-              {s && <div className="tabular" style={{ fontSize: 13, fontWeight: 700, color: '#cbd5e1' }}>Wave {s.wave} · {clock(s.seconds)} · Kills {s.kills}</div>}
+              {s && <div className="tabular" style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-sub)' }}>Wave {s.wave} · {clock(s.seconds)} · Kills {s.kills}</div>}
             </div>
           )}
 
           {screen === 'wave' && (
             <div className="ui-body" style={{ alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ textAlign: 'center' }}>
-                <h2 style={{ color: '#4ade80', fontSize: 30, fontWeight: 700, letterSpacing: 1.4, margin: 0 }}>WAVE {s?.wave || 1} CLEARED</h2>
+                <h2 style={{ color: 'var(--green)', fontSize: 30, fontWeight: 700, letterSpacing: 1.4, margin: 0 }}>WAVE {s?.wave || 1} CLEARED</h2>
                 <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginTop: 10 }}>
                   <span className="badge-xp">+1,200 PTS</span>
                   <span className="badge-lv" style={{ background: 'linear-gradient(135deg, #f43f5e, #be123c)' }}>{s?.kills || 0} KILLS</span>
                   <span className="badge-lv">UPGRADE READY</span>
                 </div>
               </div>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, letterSpacing: 1, color: '#cbd5e1' }}>CHOOSE AN UPGRADE</div>
+              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, letterSpacing: 1, color: 'var(--text-sub)' }}>CHOOSE AN UPGRADE</div>
               <div className="up-grid">
                 {[
-                  ['QUICK RELOAD', '#38bdf8', 'Reload 25% faster. Great for open streets.', 'teal'],
-                  ['KEVLAR VEST', '#4ade80', 'Take 20% less damage from bites.', 'green'],
-                  ['BEAR TRAP', '#fb7185', 'Heal +20 HP and gain +12 reserve ammo.', 'red'],
+                  ['QUICK RELOAD', 'var(--cyan)', 'Reload 25% faster. Great for open streets.', 'teal'],
+                  ['KEVLAR VEST', 'var(--green)', 'Take 20% less damage from bites.', 'green'],
+                  ['BEAR TRAP', 'var(--red)', 'Heal +20 HP and gain +12 reserve ammo.', 'red'],
                 ].map(([t, c, d, b]) => (
                   <div key={t} className="up-card">
                     <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 16, color: c }}>{t}</div>
-                    <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.4 }}>{d}</div>
+                    <div style={{ fontSize: 13, color: 'var(--text-sub)', lineHeight: 1.4 }}>{d}</div>
                     <button className={`ui-btn ${b}`} style={{ padding: '6px 18px', fontSize: 12, boxShadow: 'none', border: 'none' }} onClick={() => {
                       const sc = game.current?.scene.getScene('game');
                       if (sc) {
@@ -184,7 +192,7 @@ export default function Game() {
                 ))}
               </div>
               <div className="ui-card" style={{ width: '65%' }}>
-                <div style={{ fontSize: 11, fontWeight: 800, color: '#fb7185', letterSpacing: 0.8 }}>AI IS STUDYING YOUR MOVES...</div>
+                <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--red)', letterSpacing: 0.8 }}>AI IS STUDYING YOUR MOVES...</div>
                 <div className="prog-track" style={{ margin: '6px 0 0' }}><div className="prog-fill" style={{ width: '55%', background: 'linear-gradient(90deg, #f43f5e, #fb7185)' }} /></div>
               </div>
             </div>
@@ -193,8 +201,8 @@ export default function Game() {
           {screen === 'win' && (
             <div className="ui-body" style={{ alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ textAlign: 'center' }}>
-                <h1 style={{ color: '#fbbf24', fontSize: 52, fontWeight: 700, letterSpacing: 2, textShadow: '0 0 28px rgba(251, 191, 36, 0.55), 0 4px 0 rgba(0,0,0,0.6)' }}>YOU WIN!</h1>
-                <div style={{ fontSize: 14, fontWeight: 600, color: '#cbd5e1', marginTop: 4 }}>Mission complete! {s?.kills || 30} zombies eliminated in {clock(s?.seconds || 0)}.</div>
+                <h1 style={{ color: 'var(--gold)', fontSize: 52, fontWeight: 700, letterSpacing: 2, textShadow: '0 3px 16px rgba(245, 158, 11, 0.35)' }}>YOU WIN!</h1>
+                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-sub)', marginTop: 4 }}>Mission complete! {s?.kills || 30} zombies eliminated in {clock(s?.seconds || 0)}.</div>
               </div>
               <div className="split-2" style={{ width: '100%' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18 }}>
@@ -203,12 +211,12 @@ export default function Game() {
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                   <div className="ui-card stat-row3">
-                    <div><div style={{ fontSize: 11, fontWeight: 800, color: '#94a3b8' }}>TIME</div><b className="tabular" style={{ color: '#38bdf8', fontSize: 20 }}>{clock(s?.seconds || 0)}</b></div>
-                    <div><div style={{ fontSize: 11, fontWeight: 800, color: '#94a3b8' }}>KILLS</div><b className="tabular" style={{ color: '#4ade80', fontSize: 20 }}>{s?.kills || 0}</b></div>
-                    <div><div style={{ fontSize: 11, fontWeight: 800, color: '#94a3b8' }}>ACCURACY</div><b className="tabular" style={{ color: '#fb7185', fontSize: 20 }}>{s?.accuracy || 0}%</b></div>
+                    <div><div style={{ fontSize: 11, fontWeight: 800, color: 'var(--text-muted)' }}>TIME</div><b className="tabular" style={{ color: 'var(--cyan)', fontSize: 20 }}>{clock(s?.seconds || 0)}</b></div>
+                    <div><div style={{ fontSize: 11, fontWeight: 800, color: 'var(--text-muted)' }}>KILLS</div><b className="tabular" style={{ color: 'var(--green)', fontSize: 20 }}>{s?.kills || 0}</b></div>
+                    <div><div style={{ fontSize: 11, fontWeight: 800, color: 'var(--text-muted)' }}>ACCURACY</div><b className="tabular" style={{ color: 'var(--red)', fontSize: 20 }}>{s?.accuracy || 0}%</b></div>
                   </div>
                   <div className="ui-card">
-                    <div style={{ fontSize: 11, fontWeight: 800, color: '#fbbf24', letterSpacing: 0.8, marginBottom: 6 }}>YOU vs THE ZOMBIE AI</div>
+                    <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--gold)', letterSpacing: 0.8, marginBottom: 6 }}>YOU vs THE ZOMBIE AI</div>
                     <div style={{ fontSize: 13, fontWeight: 700 }}>You: {(s?.kills || 0) * 145}</div>
                     <div className="prog-track"><div className="prog-fill" style={{ width: '85%', background: 'linear-gradient(90deg, #0ea5e9, #38bdf8)' }} /></div>
                     <div style={{ fontSize: 13, fontWeight: 700 }}>AI: 12,300</div>
@@ -230,20 +238,20 @@ export default function Game() {
               <div className="ui-body">
                 <div className="split-2">
                   <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, textAlign: 'center' }}>
-                    <div style={{ color: '#fb7185', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 16, letterSpacing: 0.8 }}>{s.lossReason || 'YOU WERE OVERRUN'}</div>
+                    <div style={{ color: 'var(--red)', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 16, letterSpacing: 0.8 }}>{s.lossReason || 'YOU WERE OVERRUN'}</div>
                     <div className="sprite-icon" style={{ width: 64, height: 64, backgroundImage: "url('/assets/survivor.png')", backgroundSize: '200% auto', backgroundPosition: 'left center' }} />
-                    <div className="tabular" style={{ fontSize: 30, fontWeight: 800, fontFamily: 'var(--font-display)', color: '#fbbf24' }}>{(s.kills * 145).toLocaleString()}</div>
+                    <div className="tabular" style={{ fontSize: 30, fontWeight: 800, fontFamily: 'var(--font-display)', color: 'var(--gold)' }}>{(s.kills * 145).toLocaleString()}</div>
                     {saved ? <span className="badge-xp">{saved}</span> : <button className="ui-btn gold" style={{ padding: '6px 14px', fontSize: 11 }} onClick={save}>SAVE SCORE</button>}
-                    <div className="tabular" style={{ fontSize: 13, color: '#94a3b8' }}>Survived {clock(s.seconds)} · Wave {s.wave}</div>
+                    <div className="tabular" style={{ fontSize: 13, color: 'var(--text-muted)' }}>Survived {clock(s.seconds)} · Wave {s.wave}</div>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                     <div className="ui-card stat-row3">
-                      <div><div style={{ fontSize: 11, fontWeight: 800, color: '#94a3b8' }}>KILLS</div><b className="tabular" style={{ color: '#4ade80', fontSize: 21 }}>{s.kills}</b></div>
-                      <div><div style={{ fontSize: 11, fontWeight: 800, color: '#94a3b8' }}>ACCURACY</div><b className="tabular" style={{ color: '#38bdf8', fontSize: 21 }}>{s.accuracy}%</b></div>
-                      <div><div style={{ fontSize: 11, fontWeight: 800, color: '#94a3b8' }}>WAVE</div><b className="tabular" style={{ color: '#fb7185', fontSize: 21 }}>{s.wave}</b></div>
+                      <div><div style={{ fontSize: 11, fontWeight: 800, color: 'var(--text-muted)' }}>KILLS</div><b className="tabular" style={{ color: 'var(--green)', fontSize: 21 }}>{s.kills}</b></div>
+                      <div><div style={{ fontSize: 11, fontWeight: 800, color: 'var(--text-muted)' }}>ACCURACY</div><b className="tabular" style={{ color: 'var(--cyan)', fontSize: 21 }}>{s.accuracy}%</b></div>
+                      <div><div style={{ fontSize: 11, fontWeight: 800, color: 'var(--text-muted)' }}>WAVE</div><b className="tabular" style={{ color: 'var(--red)', fontSize: 21 }}>{s.wave}</b></div>
                     </div>
                     <div className="ui-card">
-                      <div style={{ fontSize: 11, fontWeight: 800, color: '#4ade80', letterSpacing: 0.8, marginBottom: 8 }}>WHAT THE ZOMBIES LEARNED</div>
+                      <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--green)', letterSpacing: 0.8, marginBottom: 8 }}>WHAT THE ZOMBIES LEARNED</div>
                       <div style={{ fontSize: 13, fontWeight: 600 }}>Flanking</div>
                       <div className="prog-track"><div className="prog-fill" style={{ width: '70%', background: 'linear-gradient(90deg, #f43f5e, #fb7185)' }} /></div>
                       <div style={{ fontSize: 13, fontWeight: 600 }}>Ambush near cover</div>

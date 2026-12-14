@@ -41,52 +41,52 @@ export function HowToPlay({ onBack }) {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, flex: 1 }}>
           <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
-              <div style={{ fontSize: 12, fontWeight: 800, color: '#38bdf8', letterSpacing: 0.8, marginBottom: 10 }}>CONTROLS</div>
+              <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--cyan)', letterSpacing: 0.8, marginBottom: 10 }}>CONTROLS</div>
               {keys.map(([k, v]) => (
-                <div key={k} className="row" style={{ borderBottom: '1px solid rgba(148,163,184,0.16)', padding: '6px 0', fontSize: 13 }}>
-                  <span style={{ background: 'rgba(56,189,248,0.16)', border: '1px solid rgba(56,189,248,0.35)', color: '#38bdf8', padding: '2px 8px', borderRadius: 6, fontSize: 11, fontWeight: 800 }}>{k}</span>
-                  <span style={{ fontWeight: 600, color: '#e2e8f0' }}>{v}</span>
+                <div key={k} className="row" style={{ borderBottom: '1px solid var(--border-subtle)', padding: '6px 0', fontSize: 13 }}>
+                  <span style={{ background: 'rgba(14,165,233,0.14)', border: '1px solid var(--cyan)', color: 'var(--cyan)', padding: '2px 8px', borderRadius: 6, fontSize: 11, fontWeight: 800 }}>{k}</span>
+                  <span style={{ fontWeight: 600, color: 'var(--text-main)' }}>{v}</span>
                 </div>
               ))}
             </div>
-            <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 8 }}>
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 8 }}>
               Tip: Keep moving so zombies can&apos;t surround you.
             </div>
           </div>
 
           <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
-              <div style={{ fontSize: 12, fontWeight: 800, color: '#4ade80', letterSpacing: 0.8, marginBottom: 10 }}>WEAPONS &amp; MISSION</div>
-              <div style={{ marginBottom: 10, padding: 10, background: 'rgba(15,23,42,0.7)', border: '1px solid rgba(148,163,184,0.2)', borderRadius: 10 }}>
-                <b style={{ color: '#38bdf8' }}>1 · SHOTGUN</b>
-                <div style={{ fontSize: 12, color: '#cbd5e1', marginTop: 2 }}>3-bullet spread. Great for crowds.</div>
+              <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--green)', letterSpacing: 0.8, marginBottom: 10 }}>WEAPONS &amp; MISSION</div>
+              <div style={{ marginBottom: 10, padding: 10, background: 'var(--bg-inset)', border: '1px solid var(--border-subtle)', borderRadius: 10 }}>
+                <b style={{ color: 'var(--cyan)' }}>1 · SHOTGUN</b>
+                <div style={{ fontSize: 12, color: 'var(--text-sub)', marginTop: 2 }}>3-bullet spread. Great for crowds.</div>
               </div>
-              <div style={{ marginBottom: 10, padding: 10, background: 'rgba(15,23,42,0.7)', border: '1px solid rgba(148,163,184,0.2)', borderRadius: 10 }}>
-                <b style={{ color: '#fbbf24' }}>2 · PISTOL</b>
-                <div style={{ fontSize: 12, color: '#cbd5e1', marginTop: 2 }}>Fast, accurate single shot.</div>
+              <div style={{ marginBottom: 10, padding: 10, background: 'var(--bg-inset)', border: '1px solid var(--border-subtle)', borderRadius: 10 }}>
+                <b style={{ color: 'var(--gold)' }}>2 · PISTOL</b>
+                <div style={{ fontSize: 12, color: 'var(--text-sub)', marginTop: 2 }}>Fast, accurate single shot.</div>
               </div>
-              <div style={{ fontSize: 12, color: '#cbd5e1', lineHeight: 1.5 }}>
-                <b style={{ color: '#4ade80' }}>Kill 30 zombies in 60 seconds</b> to win—otherwise you lose. Pick upgrades between waves (<b>Quick Reload</b>, <b>Kevlar Vest</b>, <b>Bear Trap</b>).
+              <div style={{ fontSize: 12, color: 'var(--text-sub)', lineHeight: 1.5 }}>
+                <b style={{ color: 'var(--green)' }}>Kill 30 zombies in 60 seconds</b> to win—otherwise you lose. Pick upgrades between waves (<b>Quick Reload</b>, <b>Kevlar Vest</b>, <b>Bear Trap</b>).
               </div>
             </div>
           </div>
 
           <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
-              <div style={{ fontSize: 12, fontWeight: 800, color: '#fb7185', letterSpacing: 0.8, marginBottom: 10 }}>LEARNING AI ENEMY</div>
+              <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--red)', letterSpacing: 0.8, marginBottom: 10 }}>LEARNING AI ENEMY</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
                 <div className="sprite-icon" style={{ width: 48, height: 48, backgroundImage: "url('/assets/zombie_green.png')", backgroundSize: '200% auto', backgroundPosition: 'left center' }} />
-                <div style={{ fontSize: 12, color: '#cbd5e1', lineHeight: 1.45 }}>
-                  Zombies use <b style={{ color: '#f8fafc' }}>Q-Learning</b> to adapt every 400ms.
+                <div style={{ fontSize: 12, color: 'var(--text-sub)', lineHeight: 1.45 }}>
+                  Zombies use <b style={{ color: 'var(--text-main)' }}>Q-Learning</b> to adapt every 400ms.
                 </div>
               </div>
-              <div style={{ fontSize: 12, color: '#cbd5e1', lineHeight: 1.6 }}>
-                • <b style={{ color: '#f8fafc' }}>Chase / Intercept</b> your path<br />
-                • <b style={{ color: '#f8fafc' }}>Flank Left / Right</b> when you kite<br />
-                • Earn <b style={{ color: '#fb7185' }}>+10</b> on bite, <b style={{ color: '#4ade80' }}>-5</b> when shot
+              <div style={{ fontSize: 12, color: 'var(--text-sub)', lineHeight: 1.6 }}>
+                • <b style={{ color: 'var(--text-main)' }}>Chase / Intercept</b> your path<br />
+                • <b style={{ color: 'var(--text-main)' }}>Flank Left / Right</b> when you kite<br />
+                • Earn <b style={{ color: 'var(--red)' }}>+10</b> on bite, <b style={{ color: 'var(--green)' }}>-5</b> when shot
               </div>
             </div>
-            <div style={{ background: 'rgba(244,63,94,0.14)', border: '1px solid rgba(244,63,94,0.45)', borderRadius: 8, color: '#fda4af', padding: '7px 10px', fontSize: 11, fontWeight: 800, textAlign: 'center' }}>
+            <div style={{ background: 'rgba(244,63,94,0.12)', border: '1px solid var(--red)', borderRadius: 8, color: 'var(--red)', padding: '7px 10px', fontSize: 11, fontWeight: 800, textAlign: 'center' }}>
               ⚠ ZOMBIES ADAPT TO YOUR STYLE
             </div>
           </div>
@@ -121,7 +121,7 @@ export function Leaderboard({ onBack }) {
     <>
       <TopBar title="HALL OF SURVIVORS" />
       <div className="ui-body">
-        {!rows && <div style={{ fontSize: 12, color: '#94a3b8', textAlign: 'center' }}>{msg} (showing sample)</div>}
+        {!rows && <div style={{ fontSize: 12, color: 'var(--text-muted)', textAlign: 'center' }}>{msg} (showing sample)</div>}
         <div className="podium">
           {top3.map((p, idx) => {
             if (!p) return null;
@@ -136,7 +136,7 @@ export function Leaderboard({ onBack }) {
             return (
               <div key={rank} className="pod-col">
                 <div className="sprite-icon" style={{ width: 48, height: 48, backgroundImage: `url('${sprite}')`, backgroundSize: '200% auto', backgroundPosition: 'left center' }} />
-                <div style={{ fontSize: 12, fontWeight: 800, color: '#f1f5f9' }}>{p.name}</div>
+                <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-main)' }}>{p.name}</div>
                 <div className="pod-block" style={{ height: h, background: bg }}>#{rank}</div>
               </div>
             );
@@ -151,11 +151,11 @@ export function Leaderboard({ onBack }) {
           )}
           {filtered.slice(3, 7).map((r, i) => (
             <div key={i} className="row" style={{ borderBottom: i < 2 ? '1px solid rgba(148,163,184,0.16)' : 'none', padding: '6px 0', fontSize: 13 }}>
-              <b style={{ width: 36, color: '#94a3b8' }}>#{i + 4}</b>
+              <b style={{ width: 36, color: 'var(--text-muted)' }}>#{i + 4}</b>
               <span style={{ flex: 1, fontWeight: 700 }}>{r.name}</span>
-              <span style={{ width: 90, fontWeight: 800, color: (r.type === 'MACHINE') ? '#4ade80' : '#38bdf8' }}>{r.type || 'HUMAN'}</span>
-              <span className="tabular" style={{ width: 70, color: '#cbd5e1' }}>{clock(r.seconds)}</span>
-              <span className="tabular" style={{ width: 50, textAlign: 'right', fontWeight: 800, color: '#fbbf24' }}>{r.kills}</span>
+              <span style={{ width: 90, fontWeight: 800, color: (r.type === 'MACHINE') ? 'var(--green)' : 'var(--cyan)' }}>{r.type || 'HUMAN'}</span>
+              <span className="tabular" style={{ width: 70, color: 'var(--text-sub)' }}>{clock(r.seconds)}</span>
+              <span className="tabular" style={{ width: 50, textAlign: 'right', fontWeight: 800, color: 'var(--gold)' }}>{r.kills}</span>
             </div>
           ))}
         </div>
@@ -241,7 +241,7 @@ export function Dashboard({ onBack }) {
             <div className="ui-card" style={{ padding: '14px 16px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
                 <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: 0.8 }}>Q-TABLE (ZOMBIE DECISIONS)</span>
-                <span style={{ fontSize: 11, fontWeight: 800, color: d ? '#4ade80' : '#fbbf24' }}>
+                <span style={{ fontSize: 11, fontWeight: 800, color: d ? 'var(--green)' : 'var(--gold)' }}>
                   {d ? '● LIVE' : '○ SAMPLE'}
                 </span>
               </div>
@@ -258,7 +258,7 @@ export function Dashboard({ onBack }) {
                     const bestVal = Math.max(...row);
                     return (
                       <tr key={bKey}>
-                        <td style={{ textAlign: 'left', fontSize: 12, fontWeight: 800, color: '#cbd5e1' }}>{dLbl}</td>
+                        <td style={{ textAlign: 'left', fontSize: 12, fontWeight: 800, color: 'var(--text-sub)' }}>{dLbl}</td>
                         {actionLabels.map(([aKey], c) => {
                           const val = row[c] ?? 0;
                           const isBest = val === bestVal && bestVal !== 0;
@@ -285,25 +285,25 @@ export function Dashboard({ onBack }) {
 
             <div className="ui-card" style={{ padding: '14px 16px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 10 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 12, fontWeight: 800, color: '#38bdf8', letterSpacing: 0.8 }}>HOW Q-VALUE UPDATES</span>
-                <span style={{ fontSize: 12, fontWeight: 700, color: '#fbbf24' }}>
+                <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--cyan)', letterSpacing: 0.8 }}>HOW Q-VALUE UPDATES</span>
+                <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--gold)' }}>
                   {String(trace.action).replace('_', ' ').toUpperCase()} · Reward {trace.reward >= 0 ? `+${trace.reward}` : trace.reward}
                 </span>
               </div>
               <div className="formula-box" style={{ padding: '12px 14px' }}>
-                <div style={{ fontSize: 12, color: '#94a3b8', marginBottom: 6 }}>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 6 }}>
                   New Q = Old Q + α × ( Reward + γ × Max Next Q − Old Q )
                 </div>
-                <div style={{ fontSize: 16, fontWeight: 700, color: '#f8fafc' }}>
-                  <span style={{ color: '#4ade80' }}>{trace.new_q >= 0 ? `+${trace.new_q.toFixed(2)}` : trace.new_q.toFixed(2)}</span>
+                <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-main)' }}>
+                  <span style={{ color: 'var(--green)' }}>{trace.new_q >= 0 ? `+${trace.new_q.toFixed(2)}` : trace.new_q.toFixed(2)}</span>
                   {' = '}
                   <span>{trace.old_q.toFixed(2)}</span>
                   {' + '}
-                  <span style={{ color: '#38bdf8' }}>{trace.alpha}</span>
+                  <span style={{ color: 'var(--cyan)' }}>{trace.alpha}</span>
                   {' × ( '}
-                  <span style={{ color: trace.reward >= 0 ? '#4ade80' : '#fb7185' }}>{trace.reward >= 0 ? `+${trace.reward}` : trace.reward}</span>
+                  <span style={{ color: trace.reward >= 0 ? 'var(--green)' : 'var(--red)' }}>{trace.reward >= 0 ? `+${trace.reward}` : trace.reward}</span>
                   {' + '}
-                  <span style={{ color: '#fbbf24' }}>{trace.gamma}</span>
+                  <span style={{ color: 'var(--gold)' }}>{trace.gamma}</span>
                   {' × '}
                   <span>{trace.future_max.toFixed(2)}</span>
                   {' − '}
@@ -318,38 +318,38 @@ export function Dashboard({ onBack }) {
             <div>
               <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 0.8, marginBottom: 10 }}>LEARNING CURVE (REWARD)</div>
               <svg viewBox="0 0 240 120" style={{ height: 150 }}>
-                {[18, 60, 102].map((y) => <line key={y} x1="28" y1={y} x2="232" y2={y} stroke="rgba(148,163,184,0.2)" strokeWidth="1" />)}
-                <text x="2" y="21" fontSize="9" fill="#94a3b8">{hi.toFixed(0)}</text>
-                <text x="2" y="63" fontSize="9" fill="#94a3b8">{((hi + lo) / 2).toFixed(0)}</text>
-                <text x="2" y="105" fontSize="9" fill="#94a3b8">{lo.toFixed(0)}</text>
-                <polyline fill="none" stroke="#4ade80" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"
+                {[18, 60, 102].map((y) => <line key={y} x1="28" y1={y} x2="232" y2={y} stroke="var(--border-subtle)" strokeWidth="1" />)}
+                <text x="2" y="21" fontSize="9" fill="var(--text-muted)">{hi.toFixed(0)}</text>
+                <text x="2" y="63" fontSize="9" fill="var(--text-muted)">{((hi + lo) / 2).toFixed(0)}</text>
+                <text x="2" y="105" fontSize="9" fill="var(--text-muted)">{lo.toFixed(0)}</text>
+                <polyline fill="none" stroke="var(--green)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"
                   points={h.map((v, i) => `${(i / (h.length - 1)) * 200 + 30},${102 - ((v - lo) / span) * 84}`).join(' ')} />
                 {h.map((v, i) => (
-                  <circle key={i} cx={(i / (h.length - 1)) * 200 + 30} cy={102 - ((v - lo) / span) * 84} r="3" fill="#4ade80" />
+                  <circle key={i} cx={(i / (h.length - 1)) * 200 + 30} cy={102 - ((v - lo) / span) * 84} r="3" fill="var(--green)" />
                 ))}
               </svg>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, textAlign: 'center', borderTop: '1px solid rgba(148,163,184,0.18)', paddingTop: 14 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, textAlign: 'center', borderTop: '1px solid var(--border-subtle)', paddingTop: 14 }}>
               <div>
-                <div style={{ fontSize: 10, color: '#94a3b8', fontWeight: 700 }}>ALPHA (α)</div>
-                <div className="tabular" style={{ fontSize: 18, fontWeight: 800, color: '#38bdf8' }}>{alpha.toFixed(2)}</div>
-                <div style={{ fontSize: 10, color: '#64748b' }}>Learn Rate</div>
+                <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 700 }}>ALPHA (α)</div>
+                <div className="tabular" style={{ fontSize: 18, fontWeight: 800, color: 'var(--cyan)' }}>{alpha.toFixed(2)}</div>
+                <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>Learn Rate</div>
               </div>
               <div>
-                <div style={{ fontSize: 10, color: '#94a3b8', fontWeight: 700 }}>GAMMA (γ)</div>
-                <div className="tabular" style={{ fontSize: 18, fontWeight: 800, color: '#fbbf24' }}>{gamma.toFixed(2)}</div>
-                <div style={{ fontSize: 10, color: '#64748b' }}>Future Value</div>
+                <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 700 }}>GAMMA (γ)</div>
+                <div className="tabular" style={{ fontSize: 18, fontWeight: 800, color: 'var(--gold)' }}>{gamma.toFixed(2)}</div>
+                <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>Future Value</div>
               </div>
               <div>
-                <div style={{ fontSize: 10, color: '#94a3b8', fontWeight: 700 }}>EPSILON (ε)</div>
-                <div className="tabular" style={{ fontSize: 18, fontWeight: 800, color: '#4ade80' }}>{eps.toFixed(2)}</div>
-                <div style={{ fontSize: 10, color: '#64748b' }}>Explore</div>
+                <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 700 }}>EPSILON (ε)</div>
+                <div className="tabular" style={{ fontSize: 18, fontWeight: 800, color: 'var(--green)' }}>{eps.toFixed(2)}</div>
+                <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>Explore</div>
               </div>
             </div>
 
-            <div style={{ fontSize: 12, color: '#94a3b8', textAlign: 'center', borderTop: '1px solid rgba(148,163,184,0.18)', paddingTop: 10 }}>
-              <b style={{ color: '#4ade80' }}>+10</b> Bite · <b style={{ color: '#fb7185' }}>−5</b> Shot · <b style={{ color: '#fbbf24' }}>★</b> Best Action
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', textAlign: 'center', borderTop: '1px solid var(--border-subtle)', paddingTop: 10 }}>
+              <b style={{ color: 'var(--green)' }}>+10</b> Bite · <b style={{ color: 'var(--red)' }}>−5</b> Shot · <b style={{ color: 'var(--gold)' }}>★</b> Best Action
             </div>
           </div>
         </div>
@@ -376,11 +376,12 @@ export function Settings({ settings, setSettings, onBack }) {
       <TopBar title="SETTINGS" />
       <div className="ui-body" style={{ alignItems: 'center', justifyContent: 'center', gap: 16 }}>
         <div className="ui-card" style={{ width: 420 }}>
+          <div className="row"><b>Theme</b><button className="ui-btn teal" style={{ padding: '6px 14px' }} onClick={() => next('theme', ['dark', 'light'])}>{settings.theme === 'light' ? '☀ Light' : '☾ Dark'}</button></div>
           <div className="row"><b>Difficulty</b><button className="ui-btn" style={{ padding: '6px 14px' }} onClick={() => next('difficulty', ['Easy', 'Normal', 'Hard'])}>{settings.difficulty}</button></div>
           <div className="row"><b>AI learning</b><button className="ui-btn" style={{ padding: '6px 14px' }} onClick={() => next('learn', [true, false])}>{settings.learn ? 'On' : 'Off'}</button></div>
           <div className="row"><b>Blood effects</b><button className="ui-btn" style={{ padding: '6px 14px' }} onClick={() => next('blood', [true, false])}>{settings.blood ? 'On' : 'Off'}</button></div>
           <div className="row"><b>Reset AI memory</b><button className="ui-btn red" style={{ padding: '6px 14px' }} onClick={reset}>Reset</button></div>
-          {note && <p style={{ marginTop: 8, color: '#4ade80', fontWeight: 700 }}>{note}</p>}
+          {note && <p style={{ marginTop: 8, color: 'var(--green)', fontWeight: 700 }}>{note}</p>}
         </div>
         <button className="ui-btn" onClick={onBack}>BACK</button>
       </div>

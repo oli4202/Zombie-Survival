@@ -10,17 +10,17 @@ export default function HUD({ s, onWeapon }) {
   return (
     <>
       <div className="hud-card hud-tl">
-        <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1, color: '#94a3b8' }}>HEALTH</div>
+        <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1, color: 'var(--text-muted)' }}>HEALTH</div>
         <div className={`hp-segs${segs <= 2 ? ' low' : ''}`}>
           {[1, 2, 3, 4, 5].map((i) => <div key={i} className={`hp-seg${i <= segs ? ' on' : ''}`} />)}
         </div>
-        <div className="tabular" style={{ fontSize: 12, fontWeight: 800, color: s.reloading ? '#fbbf24' : '#38bdf8' }}>
+        <div className="tabular" style={{ fontSize: 12, fontWeight: 800, color: s.reloading ? 'var(--gold)' : 'var(--cyan)' }}>
           {s.reloading ? 'RELOADING…' : `AMMO ${s.ammo} / ${s.reserve}`}
         </div>
       </div>
 
       <div className="hud-card hud-tc">
-        <div className="tabular" style={{ fontSize: 10, fontWeight: 800, letterSpacing: 0.9, color: '#fbbf24' }}>
+        <div className="tabular" style={{ fontSize: 10, fontWeight: 800, letterSpacing: 0.9, color: 'var(--gold)' }}>
           GOAL · {s.kills}/{target} KILLS
         </div>
         <div className={`hud-timer${remaining <= 10 ? ' danger' : ''}`}>{clock(remaining)}</div>
@@ -30,9 +30,9 @@ export default function HUD({ s, onWeapon }) {
       </div>
 
       <div className="hud-card hud-tr">
-        <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1, color: '#94a3b8' }}>SCORE</div>
-        <div className="tabular" style={{ fontSize: 21, fontWeight: 800, fontFamily: 'var(--font-display)', color: '#f8fafc' }}>{score}</div>
-        <div className="tabular" style={{ fontSize: 11, fontWeight: 800, color: '#4ade80' }}>KILLS: {s.kills} / {target}</div>
+        <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1, color: 'var(--text-muted)' }}>SCORE</div>
+        <div className="tabular" style={{ fontSize: 21, fontWeight: 800, fontFamily: 'var(--font-display)', color: 'var(--text-main)' }}>{score}</div>
+        <div className="tabular" style={{ fontSize: 11, fontWeight: 800, color: 'var(--green)' }}>KILLS: {s.kills} / {target}</div>
       </div>
 
       <div className="hud-card hud-bl">
@@ -47,13 +47,13 @@ export default function HUD({ s, onWeapon }) {
       </div>
 
       <div className="hud-card hud-br">
-        <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: 0.9, color: s.online ? '#fb7185' : '#94a3b8' }}>
+        <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: 0.9, color: s.online ? 'var(--red)' : 'var(--text-muted)' }}>
           AI ADAPTATION · {s.online ? 'FLANKING LEFT' : 'OFFLINE'}
         </div>
         <div className="prog-track" style={{ height: 8, margin: '6px 0' }}>
           <div className="prog-fill" style={{ width: s.online ? '72%' : '15%', background: s.online ? 'linear-gradient(90deg, #f43f5e, #fb7185)' : '#475569' }} />
         </div>
-        <div style={{ fontSize: 11, color: '#cbd5e1' }}>
+        <div style={{ fontSize: 11, color: 'var(--text-sub)' }}>
           {s.online ? 'Zombies noticed you kite right.' : 'Start backend to enable learning.'}
         </div>
       </div>
