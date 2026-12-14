@@ -1,6 +1,6 @@
 export default class Player {
   constructor(scene) {
-    this.sprite = scene.physics.add.sprite(480, 270, 'survivor').setScale(0.5).setCollideWorldBounds(true);
+    this.sprite = scene.physics.add.sprite(480, 270, 'survivor').setScale(0.68).setCollideWorldBounds(true);
     this.sprite.body.setSize(60, 100);
     this.keys = scene.input.keyboard.addKeys('W,A,S,D,R', false);
     this.hp = 100;

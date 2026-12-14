@@ -26,22 +26,74 @@ export function TopBar({ title }) {
 }
 
 export function HowToPlay({ onBack }) {
-  const rows = [['W A S D', 'Move'], ['Mouse', 'Aim'], ['Left click', 'Shoot'], ['R', 'Reload'], ['Esc', 'Pause']];
+  const keys = [
+    ['W A S D', 'Move'],
+    ['Mouse', 'Aim'],
+    ['Left Click', 'Shoot'],
+    ['1 / 2', 'Shotgun / Pistol'],
+    ['R', 'Reload (1s)'],
+    ['Esc', 'Pause / Resume'],
+  ];
   return (
     <>
       <TopBar title="HOW TO PLAY" />
-      <div className="ui-body" style={{ alignItems: 'center', justifyContent: 'center', gap: 16 }}>
-        <div className="ui-card" style={{ width: 420 }}>
-          {rows.map(([k, v]) => (
-            <div key={k} className="row" style={{ borderBottom: '1px solid #e5e7eb', padding: '8px 0' }}>
-              <b>{k}</b><span>{v}</span>
+      <div className="ui-body" style={{ gap: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, flex: 1 }}>
+          <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div>
+              <div style={{ fontSize: 12, fontWeight: 900, color: '#167c94', marginBottom: 10 }}>CONTROLS</div>
+              {keys.map(([k, v]) => (
+                <div key={k} className="row" style={{ borderBottom: '1px solid #e5e7eb', padding: '6px 0', fontSize: 13 }}>
+                  <span style={{ background: '#242c3c', color: '#fff', padding: '2px 7px', fontSize: 11, fontWeight: 800 }}>{k}</span>
+                  <span style={{ fontWeight: 700 }}>{v}</span>
+                </div>
+              ))}
             </div>
-          ))}
-          <p style={{ color: '#568e29', fontWeight: 700, marginTop: 12 }}>
-            Survive as long as you can. The zombies learn how you play.
-          </p>
+            <div style={{ fontSize: 12, color: '#4b5563', marginTop: 8 }}>
+              Tip: Keep moving so zombies can&apos;t surround you.
+            </div>
+          </div>
+
+          <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div>
+              <div style={{ fontSize: 12, fontWeight: 900, color: '#568e29', marginBottom: 10 }}>WEAPONS &amp; WAVES</div>
+              <div style={{ marginBottom: 10, padding: 8, background: '#f8fafc', border: '2px solid #e2e8f0' }}>
+                <b style={{ color: '#167c94' }}>1 · SHOTGUN</b>
+                <div style={{ fontSize: 12, color: '#374151', marginTop: 2 }}>3-bullet spread. Great for crowds.</div>
+              </div>
+              <div style={{ marginBottom: 10, padding: 8, background: '#f8fafc', border: '2px solid #e2e8f0' }}>
+                <b style={{ color: '#9c6b08' }}>2 · PISTOL</b>
+                <div style={{ fontSize: 12, color: '#374151', marginTop: 2 }}>Fast, accurate single shot.</div>
+              </div>
+              <div style={{ fontSize: 12, color: '#374151', lineHeight: 1.45 }}>
+                <b>Survive to Wave 10</b> to win. Pick upgrades between waves (<b>Quick Reload</b>, <b>Kevlar Vest</b>, <b>Bear Trap</b>).
+              </div>
+            </div>
+          </div>
+
+          <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div>
+              <div style={{ fontSize: 12, fontWeight: 900, color: '#d12936', marginBottom: 10 }}>LEARNING AI ENEMY</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
+                <div className="sprite-icon" style={{ width: 48, height: 48, backgroundImage: "url('/assets/zombie_green.png')", backgroundSize: '96px 48px', backgroundPosition: '0px 0px' }} />
+                <div style={{ fontSize: 12, color: '#374151', lineHeight: 1.4 }}>
+                  Zombies use <b>Q-Learning</b> to adapt every 400ms.
+                </div>
+              </div>
+              <div style={{ fontSize: 12, color: '#374151', lineHeight: 1.5 }}>
+                • <b>Chase / Intercept</b> your path<br />
+                • <b>Flank Left / Right</b> when you kite<br />
+                • Earn <b>+10</b> on bite, <b>-5</b> when shot
+              </div>
+            </div>
+            <div style={{ background: '#fde8e8', border: '2px solid #d12936', color: '#b52b2b', padding: '7px 10px', fontSize: 11, fontWeight: 800, textAlign: 'center' }}>
+              ⚠ ZOMBIES ADAPT TO YOUR STYLE
+            </div>
+          </div>
         </div>
-        <button className="ui-btn" onClick={onBack}>BACK</button>
+        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <button className="ui-btn" onClick={onBack}>BACK</button>
+        </div>
       </div>
     </>
   );
@@ -116,7 +168,16 @@ export function Leaderboard({ onBack }) {
 }
 
 export function Dashboard({ onBack }) {
-  const [d] = useData(aiStats);
+  const [d, setD] = useState(null);
+  const [live, setLive] = useState(true);
+  const [sel, setSel] = useState(null);
+  const load = () => aiStats().then(setD).catch(() => {});
+  useEffect(() => {
+    load();
+    if (!live) return;
+    const id = setInterval(load, 2000);
+    return () => clearInterval(id);
+  }, [live]);
   const h = d?.history?.length >= 2 ? d.history : [12, 8, 16, 19, 21, 20, 26, 25, 34, 36, 36, 44, 42];
   const lo = Math.min(...h), hi = Math.max(...h), span = hi - lo || 1;
   const states = ['FAR', 'MID', 'NEAR', 'COVER', 'OPEN', 'LOW HP'];
@@ -124,6 +185,8 @@ export function Dashboard({ onBack }) {
   const qVals = d?.q ? Object.values(d.q) : [0.2, -0.1, 0.4, 0.3];
   const stateBias = [-0.4, 0.1, 0.2, -0.2, 0.3, 0.15];
   const cellBg = (v) => v >= 0.4 ? '#b7d7a8' : v > 0 ? '#dcebd5' : v <= -0.5 ? '#ea9999' : '#f4cccc';
+  const bestIdx = qVals.indexOf(Math.max(...qVals));
+  const bestAction = actions[bestIdx % actions.length];
 
   return (
     <>
@@ -144,7 +207,7 @@ export function Dashboard({ onBack }) {
                       const base = qVals[c % qVals.length] ?? 0;
                       const val = Math.max(-1, Math.min(1, base + stateBias[r]));
                       return (
-                        <td key={ac} className="q-cell" style={{ background: cellBg(val) }}>
+                        <td key={ac} className="q-cell" style={{ background: cellBg(val), cursor: 'pointer', outline: sel?.st === st && sel?.ac === ac ? '2px solid #242c3c' : 'none' }} onClick={() => setSel({ st, ac, val })}>
                           {val >= 0 ? `+${val.toFixed(1)}` : val.toFixed(1)}
                         </td>
                       );
@@ -178,11 +241,18 @@ export function Dashboard({ onBack }) {
             </div>
             <div className="ui-card">
               <div style={{ fontSize: 11, fontWeight: 800, color: '#d12936', marginBottom: 4 }}>LEARNED HABITS</div>
-              <div style={{ fontSize: 13, fontWeight: 600 }}>Flank when you reload · Hide behind cars</div>
+              <div style={{ fontSize: 13, fontWeight: 600 }}>
+                {sel ? `${sel.st} + ${sel.ac} = ${sel.val >= 0 ? '+' : ''}${sel.val.toFixed(2)} (${sel.val > 0 ? 'Preferred' : 'Avoided'})` : `Top policy: ${bestAction} · Click any cell to inspect`}
+              </div>
             </div>
           </div>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button className={`ui-btn ${live ? 'green' : ''}`} style={{ padding: '7px 14px', fontSize: 12 }} onClick={() => setLive(!live)}>{live ? 'LIVE: ON' : 'LIVE: OFF'}</button>
+            <button className="ui-btn" style={{ padding: '7px 14px', fontSize: 12 }} onClick={load}>REFRESH</button>
+            <button className="ui-btn red" style={{ padding: '7px 14px', fontSize: 12 }} onClick={() => resetAI().then(load).catch(() => {})}>RESET AI</button>
+          </div>
           <button className="ui-btn" onClick={onBack}>BACK</button>
         </div>
       </div>

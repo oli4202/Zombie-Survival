@@ -2,7 +2,7 @@ let count = 0;
 export default class Zombie {
   constructor(scene, group, x, y) {
     this.id = `${Date.now()}-${count++}`;
-    this.sprite = group.create(x, y, 'zombie').setScale(0.5).play('walk');
+    this.sprite = group.create(x, y, 'zombie').setScale(0.68).play('walk');
     this.sprite.body.setSize(60, 100);
     this.sprite.zombie = this;
     this.action = 'chase';

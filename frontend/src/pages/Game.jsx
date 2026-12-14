@@ -35,7 +35,7 @@ export default function Game() {
       type: Phaser.AUTO, width: 960, height: 540, parent: box.current,
       backgroundColor: '#625b5c', pixelArt: true, physics: { default: 'arcade' }
     });
-    g.scene.add('game', GameScene, true, { settings, onStats: setStats, onOver: () => setScreen('over'), onWin: () => setScreen('win') });
+    g.scene.add('game', GameScene, true, { settings, onStats: setStats, onOver: () => setScreen('over'), onWin: () => setScreen('win'), onWave: () => setScreen('wave') });
     game.current = g;
     return () => g.destroy(true);
   }, [run]);
@@ -56,7 +56,7 @@ export default function Game() {
   return (
     <div className="stage">
       {inRun && <div ref={box} />}
-      {screen === 'play' && s && <HUD s={s} />}
+      {screen === 'play' && s && <HUD s={s} onWeapon={(w) => { const sc = game.current?.scene.getScene('game'); if (sc) sc.weapon = w; }} />}
       {screen !== 'play' && (
         <div className={overlayCls}>
           {screen === 'menu' && (
@@ -77,21 +77,26 @@ export default function Game() {
               </div>
               <div className="menu-right">
                 <div className="menu-card profile-card">
-                  <div className="sprite-icon" style={{ backgroundImage: "url('/assets/survivor.png')", backgroundSize: '320px 128px', backgroundPosition: '-52px -34px' }} />
+                  <div className="sprite-icon" style={{ backgroundImage: "url('/assets/survivor.png')", backgroundSize: '112px 56px', backgroundPosition: '0px 0px' }} />
                   <div>
                     <div style={{ fontSize: 13, fontWeight: 800 }}>{name.toUpperCase()}</div>
                     <span className="lv-badge">LV 12</span>
                   </div>
                 </div>
-                <div className="menu-card">
+                <div className="menu-card challenge-card">
                   <div className="challenge-hdr">DAILY CHALLENGE</div>
                   <p className="challenge-txt">Survive 5 waves without being hit from the left.</p>
                   <div className="challenge-bar"><div className="challenge-fill" /></div>
+                  <div className="challenge-complete"><span>COMPLETE</span></div>
                 </div>
                 <div className="menu-sprites">
-                  <div className="sprite-icon" style={{ width: 64, height: 64, backgroundImage: "url('/assets/zombie_green.png')", backgroundSize: '320px 128px', backgroundPosition: '-48px -32px' }} />
-                  <div className="sprite-icon" style={{ width: 76, height: 76, backgroundImage: "url('/assets/survivor.png')", backgroundSize: '320px 128px', backgroundPosition: '-42px -26px' }} />
-                  <div className="sprite-icon" style={{ width: 52, height: 52, backgroundImage: "url('/assets/zombie_green.png')", backgroundSize: '320px 128px', backgroundPosition: '-54px -38px' }} />
+                  <div className="sprite-icon intro-zombie-l" style={{ width: 84, height: 84, backgroundImage: "url('/assets/zombie_green.png')", backgroundSize: '168px 84px', backgroundPosition: '0px 0px' }} />
+                  <div className="splat splat-l" />
+                  <div className="menu-bullet-l" />
+                  <div className="sprite-icon intro-survivor" style={{ width: 104, height: 104, backgroundImage: "url('/assets/survivor.png')", backgroundSize: '208px 104px', backgroundPosition: '0px 0px' }} />
+                  <div className="menu-bullet-r" />
+                  <div className="splat splat-r" />
+                  <div className="sprite-icon intro-zombie-r" style={{ width: 84, height: 84, backgroundImage: "url('/assets/zombie_green.png')", backgroundSize: '168px 84px', backgroundPosition: '0px 0px' }} />
                 </div>
               </div>
             </div>
@@ -166,7 +171,15 @@ export default function Game() {
                   <div key={t} className="up-card">
                     <div style={{ fontWeight: 900, color: c }}>{t}</div>
                     <div style={{ fontSize: 13, color: '#374151' }}>{d}</div>
-                    <button className={`ui-btn ${b}`} style={{ padding: '6px 18px', fontSize: 12, boxShadow: 'none', border: 'none' }} onClick={resume}>PICK</button>
+                    <button className={`ui-btn ${b}`} style={{ padding: '6px 18px', fontSize: 12, boxShadow: 'none', border: 'none' }} onClick={() => {
+                      const sc = game.current?.scene.getScene('game');
+                      if (sc) {
+                        if (t === 'QUICK RELOAD') sc.reloadMs = Math.max(350, Math.round(sc.reloadMs * 0.75));
+                        else if (t === 'KEVLAR VEST') sc.dmgMult = Math.max(0.4, sc.dmgMult * 0.8);
+                        else { sc.player.hp = Math.min(100, sc.player.hp + 20); sc.reserve += 12; }
+                      }
+                      resume();
+                    }}>PICK</button>
                   </div>
                 ))}
               </div>

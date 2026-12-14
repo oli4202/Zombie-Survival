@@ -1,6 +1,6 @@
 export const clock = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-export default function HUD({ s }) {
+export default function HUD({ s, onWeapon }) {
   const segs = Math.ceil((s.hp / 100) * 5);
   const score = String(s.kills * 145).padStart(6, '0').replace(/(\d{3})(\d{3})/, '$1,$2');
   return (
@@ -26,11 +26,11 @@ export default function HUD({ s }) {
         <div style={{ fontSize: 11, fontWeight: 800, color: '#568e29' }}>KILLS: {s.kills}</div>
       </div>
 
-      <div className="hud-card hud-bl">
-        <span style={{ background: s.weapon !== 'pistol' ? '#167c94' : '#dfd8c8', color: s.weapon !== 'pistol' ? '#fff' : '#1d222b', padding: '3px 7px' }}>1</span>
-        <span style={{ color: s.weapon !== 'pistol' ? '#1d222b' : '#6b7280' }}>SHOTGUN</span>
-        <span style={{ background: s.weapon === 'pistol' ? '#167c94' : '#dfd8c8', color: s.weapon === 'pistol' ? '#fff' : '#1d222b', padding: '3px 7px' }}>2</span>
-        <span style={{ color: s.weapon === 'pistol' ? '#1d222b' : '#6b7280' }}>PISTOL</span>
+      <div className="hud-card hud-bl" style={{ cursor: 'pointer' }}>
+        <span onClick={() => onWeapon?.('shotgun')} style={{ background: s.weapon !== 'pistol' ? '#167c94' : '#dfd8c8', color: s.weapon !== 'pistol' ? '#fff' : '#1d222b', padding: '3px 7px' }}>1</span>
+        <span onClick={() => onWeapon?.('shotgun')} style={{ color: s.weapon !== 'pistol' ? '#1d222b' : '#6b7280' }}>SHOTGUN</span>
+        <span onClick={() => onWeapon?.('pistol')} style={{ background: s.weapon === 'pistol' ? '#167c94' : '#dfd8c8', color: s.weapon === 'pistol' ? '#fff' : '#1d222b', padding: '3px 7px' }}>2</span>
+        <span onClick={() => onWeapon?.('pistol')} style={{ color: s.weapon === 'pistol' ? '#1d222b' : '#6b7280' }}>PISTOL</span>
       </div>
 
       <div className="hud-card hud-br">
