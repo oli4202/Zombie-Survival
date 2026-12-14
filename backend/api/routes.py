@@ -40,11 +40,40 @@ async def leaderboard():
 
 @router.get("/ai/stats")
 async def stats():
-    rows = list(trainer.agent.q.values())
+    q_items = list(trainer.agent.q.items())
+    rows = [r for _, r in q_items]
     q = {a: sum(r[i] for r in rows) / max(1, len(rows)) for i, a in enumerate(ACTIONS)}
-    return {"q": q, "history": trainer.history, "style": trainer.style,
-            "episodes": len(trainer.history), "epsilon": trainer.epsilon,
-            "alpha": trainer.agent.alpha, "gamma": trainer.agent.gamma}
+    buckets = {"0": [], "1": [], "2": []}
+    for k, r in q_items:
+        b = k.split(",")[0]
+        if b in buckets:
+            buckets[b].append(r)
+    q_by_dist = {
+        b: [round(sum(r[i] for r in grp) / max(1, len(grp)), 3) for i in range(len(ACTIONS))]
+        for b, grp in buckets.items()
+    }
+    return {
+        "q": q,
+        "actions": ACTIONS,
+        "q_by_dist": q_by_dist,
+        "states_learned": len(trainer.agent.q),
+        "updates": getattr(trainer, "updates", 0),
+        "last_trace": getattr(trainer, "last_trace", None),
+        "history": trainer.history,
+        "style": trainer.style,
+        "episodes": len(trainer.history),
+        "epsilon": trainer.epsilon,
+        "alpha": trainer.agent.alpha,
+        "gamma": trainer.agent.gamma,
+    }
+
+@router.post("/ai/demo")
+async def demo_step(reward: float = 10.0, distance: float = 60.0):
+    z_id = "demo_zombie"
+    if z_id not in trainer.last:
+        trainer.step(Zombie(id=z_id, distance=distance, side=1, player_move=2, reward=0.0, done=False), learn=True)
+    action = trainer.step(Zombie(id=z_id, distance=distance, side=1, player_move=2, reward=reward, done=(reward < 0)), learn=True)
+    return {"action": action, "last_trace": trainer.last_trace}
 
 @router.post("/ai/reset")
 async def reset():

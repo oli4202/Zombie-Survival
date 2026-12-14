@@ -10,6 +10,8 @@ class Trainer:
 
     def reset_stats(self):
         self.history, self.total, self.count = [], 0.0, 0
+        self.updates = 0
+        self.last_trace = None
         self.style = {"samples": 0, "far": 0, "right": 0, "still": 0}
 
     def step(self, z, learn=True):
@@ -21,7 +23,11 @@ class Trainer:
         self.style["still"] += z.player_move == 0
         s = encode(z.distance, z.side, z.player_move)
         if learn and z.id in self.last:
-            self.agent.update(*self.last[z.id], z.reward, s, z.done)
+            prev_s, prev_a = self.last[z.id]
+            trace = self.agent.update(prev_s, prev_a, z.reward, s, z.done)
+            self.updates += 1
+            if self.last_trace is None or z.reward != 0 or self.updates % 5 == 0:
+                self.last_trace = trace
         if z.done:
             self.last.pop(z.id, None)
             return None

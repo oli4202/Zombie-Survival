@@ -10,4 +10,5 @@ export const aiStep = (zombies, learn) => call(`/ai/step?learn=${learn}`, zombie
 export const gameOver = (score) => call('/game/over', score);
 export const leaderboard = () => call('/leaderboard');
 export const aiStats = () => call('/ai/stats');
+export const demoAI = (reward, distance = 60) => call(`/ai/demo?reward=${reward}&distance=${distance}`, {});
 export const resetAI = () => call('/ai/reset', {});

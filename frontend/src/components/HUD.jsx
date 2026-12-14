@@ -1,46 +1,59 @@
 export const clock = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-export default function HUD({ s }) {
+export default function HUD({ s, onWeapon }) {
   const segs = Math.ceil((s.hp / 100) * 5);
   const score = String(s.kills * 145).padStart(6, '0').replace(/(\d{3})(\d{3})/, '$1,$2');
+  const target = s.targetKills || 30;
+  const remaining = s.remaining ?? 60;
+  const pct = Math.min(100, Math.round((s.kills / target) * 100));
+
   return (
     <>
       <div className="hud-card hud-tl">
-        <div style={{ fontSize: 11, fontWeight: 800 }}>HEALTH</div>
-        <div className="hp-segs">
+        <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1, color: '#94a3b8' }}>HEALTH</div>
+        <div className={`hp-segs${segs <= 2 ? ' low' : ''}`}>
           {[1, 2, 3, 4, 5].map((i) => <div key={i} className={`hp-seg${i <= segs ? ' on' : ''}`} />)}
         </div>
-        <div style={{ fontSize: 12, fontWeight: 800, color: '#167c94' }}>
-          {s.reloading ? 'RELOADING…' : `AMMO ${s.ammo}/${s.reserve}`}
+        <div className="tabular" style={{ fontSize: 12, fontWeight: 800, color: s.reloading ? '#fbbf24' : '#38bdf8' }}>
+          {s.reloading ? 'RELOADING…' : `AMMO ${s.ammo} / ${s.reserve}`}
         </div>
       </div>
 
       <div className="hud-card hud-tc">
-        <div style={{ fontSize: 11, fontWeight: 800, color: '#9c6b08' }}>WAVE {s.wave}</div>
-        <div style={{ fontSize: 22, fontWeight: 900 }}>{clock(s.seconds)}</div>
+        <div className="tabular" style={{ fontSize: 10, fontWeight: 800, letterSpacing: 0.9, color: '#fbbf24' }}>
+          GOAL · {s.kills}/{target} KILLS
+        </div>
+        <div className={`hud-timer${remaining <= 10 ? ' danger' : ''}`}>{clock(remaining)}</div>
+        <div className="goal-track">
+          <div className="goal-fill" style={{ width: `${pct}%` }} />
+        </div>
       </div>
 
       <div className="hud-card hud-tr">
-        <div style={{ fontSize: 11, fontWeight: 800 }}>SCORE</div>
-        <div style={{ fontSize: 20, fontWeight: 900 }}>{score}</div>
-        <div style={{ fontSize: 11, fontWeight: 800, color: '#568e29' }}>KILLS: {s.kills}</div>
+        <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1, color: '#94a3b8' }}>SCORE</div>
+        <div className="tabular" style={{ fontSize: 21, fontWeight: 800, fontFamily: 'var(--font-display)', color: '#f8fafc' }}>{score}</div>
+        <div className="tabular" style={{ fontSize: 11, fontWeight: 800, color: '#4ade80' }}>KILLS: {s.kills} / {target}</div>
       </div>
 
       <div className="hud-card hud-bl">
-        <span style={{ background: s.weapon !== 'pistol' ? '#167c94' : '#dfd8c8', color: s.weapon !== 'pistol' ? '#fff' : '#1d222b', padding: '3px 7px' }}>1</span>
-        <span style={{ color: s.weapon !== 'pistol' ? '#1d222b' : '#6b7280' }}>SHOTGUN</span>
-        <span style={{ background: s.weapon === 'pistol' ? '#167c94' : '#dfd8c8', color: s.weapon === 'pistol' ? '#fff' : '#1d222b', padding: '3px 7px' }}>2</span>
-        <span style={{ color: s.weapon === 'pistol' ? '#1d222b' : '#6b7280' }}>PISTOL</span>
+        <div className={`weapon-pill${s.weapon !== 'pistol' ? ' active' : ''}`} onClick={() => onWeapon?.('shotgun')}>
+          <span className="weapon-key">1</span>
+          <span>SHOTGUN</span>
+        </div>
+        <div className={`weapon-pill${s.weapon === 'pistol' ? ' active' : ''}`} onClick={() => onWeapon?.('pistol')}>
+          <span className="weapon-key">2</span>
+          <span>PISTOL</span>
+        </div>
       </div>
 
       <div className="hud-card hud-br">
-        <div style={{ fontSize: 11, fontWeight: 800, color: '#d12936' }}>
+        <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: 0.9, color: s.online ? '#fb7185' : '#94a3b8' }}>
           AI ADAPTATION · {s.online ? 'FLANKING LEFT' : 'OFFLINE'}
         </div>
-        <div className="prog-track" style={{ height: 10, margin: '6px 0' }}>
-          <div className="prog-fill" style={{ width: s.online ? '72%' : '15%', background: '#d12936' }} />
+        <div className="prog-track" style={{ height: 8, margin: '6px 0' }}>
+          <div className="prog-fill" style={{ width: s.online ? '72%' : '15%', background: s.online ? 'linear-gradient(90deg, #f43f5e, #fb7185)' : '#475569' }} />
         </div>
-        <div style={{ fontSize: 12, color: '#242c3c' }}>
+        <div style={{ fontSize: 11, color: '#cbd5e1' }}>
           {s.online ? 'Zombies noticed you kite right.' : 'Start backend to enable learning.'}
         </div>
       </div>
